@@ -1,32 +1,60 @@
 ---
-const { current = '' } = Astro.props;
+const { current = "" } = Astro.props;
 ---
-<header><div class="wrap"><nav>
-<a class="logo" href="/"><i></i>CUREXA</a>
-<ul id="menu">
-<li><a href="/about" class={current === 'about' ? 'on' : ''}>About Us</a></li>
-<li><a href="/#products">Products</a></li>
-<li><a href="/#custom">Custom</a></li>
-<li><a href="/#why">Why CUREXA</a></li>
-<li><a href="/contact" class={current === 'contact' ? 'on' : ''}>Contact</a></li>
-<li class="mob-cta"><a class="btn" href="/contact?tab=product">Request a sample</a></li>
-</ul>
-<div class="nav-right">
-<a class="btn sm" href="/contact?tab=product">Request a sample</a>
-<button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
-</div>
-</nav></div></header>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="/"><i></i>CUREXA</a>
+      <ul id="menu">
+        <li>
+          <a href="/about" class={current === "about" ? "on" : ""}>About Us</a>
+        </li>
+        <li><a href="/#products">Products</a></li>
+        <li><a href="/#custom">Custom</a></li>
+        <li><a href="/#why">Why CUREXA</a></li>
+        <li>
+          <a href="/contact" class={current === "contact" ? "on" : ""}
+            >Contact</a>
+        </li>
+        <li class="mob-cta">
+          <a class="btn" href="/contact?tab=product">Request a sample</a>
+        </li>
+      </ul>
+      <div class="nav-right">
+        <a class="btn sm" href="/contact?tab=product">Request a sample</a>
+        <button
+          class="menu-btn"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="menu"><span></span><span></span><span></span></button
+        >
+      </div>
+    </nav>
+  </div>
+</header>
 <script>
-const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
-const menu = document.getElementById('menu');
-function setOpen(o: boolean) {
-  btn?.setAttribute('aria-expanded', String(o));
-  btn?.setAttribute('aria-label', o ? 'Close menu' : 'Open menu');
-  menu?.classList.toggle('open', o);
-}
-btn?.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
-menu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
-document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
-document.addEventListener('click', e => { if (!(e.target as HTMLElement).closest('header')) setOpen(false); });
-matchMedia('(min-width:901px)').addEventListener('change', e => { if (e.matches) setOpen(false); });
+  const btn = document.querySelector<HTMLButtonElement>(".menu-btn");
+  const menu = document.getElementById("menu");
+  function setOpen(o: boolean) {
+    btn?.setAttribute("aria-expanded", String(o));
+    btn?.setAttribute("aria-label", o ? "Close menu" : "Open menu");
+    menu?.classList.toggle("open", o);
+  }
+  btn?.addEventListener("click", () =>
+    setOpen(btn.getAttribute("aria-expanded") !== "true"),
+  );
+  menu
+    ?.querySelectorAll("a")
+    .forEach((a) => a.addEventListener("click", () => setOpen(false)));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setOpen(false);
+  });
+  document.addEventListener("click", (e) => {
+    if (!(e.target as HTMLElement).closest("header")) setOpen(false);
+  });
+  matchMedia("(min-width:901px)").addEventListener("change", (e) => {
+    if (e.matches) setOpen(false);
+  });
 </script>
