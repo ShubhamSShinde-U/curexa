@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="About Us | CUREXA" current="about">
+<main id="top">
+<div class="page"><div class="wrap">
+<p class="crumb"><a href="/">Home</a> &nbsp;/&nbsp; About Us</p>
+<h1>Reimagining fracture care with <em>advanced polymers.</em></h1>
+<p class="lead">CUREXA develops lightweight, waterproof and breathable orthopedic supports and radiotherapy immobilization products for modern clinical care.</p>
+</div></div>
+
+<section><div class="wrap"><div class="about">
+<div class="txt">
+<span class="kicker">Who we are</span><h2>A medical polymer startup built around the patient.</h2>
+<p><b>CUREXA</b> designs polymer supports for clinics, hospitals and cancer centres. Traditional plaster is heavy, itchy and fixed once it sets. Our splints, casts and sheets are moulded to the patient in minutes, can be reshaped as swelling changes, and let people shower and move comfortably while they heal.</p>
+<p>From hand and wrist splints to custom-moulded casts, orthopedic sheets and head, neck, breast and pelvis masks, every product is designed around two goals: <b>precise fit and patient comfort</b>.</p>
+</div>
+<div class="mission"><span class="kicker">Our commitment</span>
+<h3>Every patient deserves support that heals comfortably and fits precisely.</h3>
+<p>We work with clinicians and orthotists so better materials reach the people who need them, with reliable supply and clear technical support.</p>
+<div class="mini"><div><b>Mission</b><span>Make polymer fracture care the new standard.</span></div><div><b>Vision</b><span>Comfortable, precise care for every patient.</span></div></div>
+</div></div></div></section>
+
+<section class="tint"><div class="wrap">
+<span class="kicker">Our values</span><h2>What guides everything we make.</h2>
+<div class="grid g4">
+<div class="card"><span class="n">01</span><h3>Patient comfort</h3><p>Light, breathable and skin friendly by design.</p></div>
+<div class="card"><span class="n">02</span><h3>Precise fit</h3><p>Moulded to each patient for reliable support.</p></div>
+<div class="card"><span class="n">03</span><h3>Clinical quality</h3><p>Tested materials built to medical standards.</p></div>
+<div class="card"><span class="n">04</span><h3>Reliable supply</h3><p>Consistent availability and clear technical support.</p></div>
+</div></div></section>
+
+<section><div class="wrap">
+<span class="kicker">Who we serve</span><h2>Enabling better care, everywhere.</h2>
+<div class="grid g3">
+<div class="card"><h3>Orthopedic Clinics</h3><p>Quick-fit splints and casts for everyday injuries.</p></div>
+<div class="card"><h3>Hospitals &amp; Trauma Care</h3><p>Reliable supplies for emergency and ward use.</p></div>
+<div class="card"><h3>Radiotherapy Centres</h3><p>Immobilization masks for repeatable positioning.</p></div>
+<div class="card"><h3>Orthotists</h3><p>Mouldable sheets for custom orthoses.</p></div>
+<div class="card"><h3>Distributors</h3><p>Medical suppliers expanding their orthopedic range.</p></div>
+<div class="card"><h3>Rehabilitation &amp; Sports Care</h3><p>Light, reshapeable supports for recovery.</p></div>
+</div></div></section>
+
+<section class="tint"><div class="wrap">
+<span class="kicker">Join our network</span><h2>Grow with CUREXA.</h2>
+<div class="grid g2">
+<div class="card"><h3>Careers</h3><p>Join a passionate team working to improve patient recovery through better materials.</p><a href="/#contact">Explore opportunities →</a></div>
+<div class="card"><h3>Distributor &amp; Channel Partners</h3><p>Partner with CUREXA to bring polymer orthopedic supports to your market.</p><a href="/#contact">Become a partner →</a></div>
+</div></div></section>
+
+<section><div class="wrap"><div class="band">
+<h2>Let's build better recovery together.</h2>
+<p>Tell us about your clinic, hospital or distribution needs and our team will get back to you.</p>
+<a class="btn wh" href="/#contact">Contact our team</a>
+</div></div></section>
+</main>
+</Base>
+<style>
+.page{position:relative;overflow:hidden;padding:150px 0 90px;background:radial-gradient(520px circle at 85% 30%,rgba(16,185,129,.16),transparent 70%),linear-gradient(rgba(16,185,129,.07) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgba(16,185,129,.07) 1px,transparent 1px) 0 0/56px 56px}
+.crumb{font:600 13px var(--head);color:var(--muted);margin-bottom:20px}.crumb a{text-decoration:none;color:var(--aqua)}
+.page h1{font-size:clamp(38px,6vw,76px);max-width:13em;animation:rise 1s both}
+.page h1 em{font-style:normal;color:var(--aqua)}
+.page .lead{font-size:19px;color:var(--muted);max-width:34em;margin-top:24px;animation:rise 1s .15s both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+section{padding:96px 0}
+.kicker{font:700 12px var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--aqua);margin-bottom:14px;display:block}
+h2{font-size:clamp(28px,4vw,48px);max-width:15em}
+.sub{color:var(--muted);max-width:34em;margin-top:16px}
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+.about .txt p{color:var(--muted);margin-top:18px;font-size:17.5px}.about .txt b{color:var(--ink)}
+.mission{background:linear-gradient(145deg,var(--deep),var(--night));color:#fff;border-radius:28px;padding:38px;position:relative;overflow:hidden}
+.mission::before{content:"\201C";position:absolute;top:-24px;right:22px;font:800 190px/1 var(--head);color:rgba(255,255,255,.1)}
+.mission .kicker{color:var(--amber)}
+.mission h3{font-size:clamp(22px,2.6vw,30px);line-height:1.2;position:relative}
+.mission p{color:#C5E6DA;margin-top:16px;position:relative}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px;position:relative}
+.mini div{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px}
+.mini b{display:block;font:700 15px var(--head)}.mini span{font-size:13.5px;color:#C5E6DA}
+.grid{display:grid;gap:18px;margin-top:44px}
+.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;transition:transform .3s,border-color .3s,box-shadow .3s}
+.card:hover{transform:translateY(-5px);border-color:var(--glow);box-shadow:0 18px 40px -26px var(--glow)}
+.card h3{font-size:20px;margin-bottom:8px}.card p{color:var(--muted);font-size:15.5px}
+.card .n{font:800 13px var(--head);letter-spacing:.14em;color:var(--aqua);display:block;margin-bottom:12px}
+.card a{display:inline-block;margin-top:14px;font:700 14px var(--head);color:var(--aqua);text-decoration:none}
+.tint{background:#F6FCF9;border-block:1px solid var(--line)}
+.band{background:linear-gradient(135deg,var(--deep),var(--night));color:#fff;border-radius:32px;padding:56px;text-align:center}
+.band h2{margin:0 auto;color:#fff}.band p{color:#C5E6DA;margin:16px auto 28px;max-width:30em}
+@media (max-width:900px){.about,.g2{grid-template-columns:1fr}.g4,.g3{grid-template-columns:1fr 1fr}section{padding:72px 0}.band{padding:36px 24px}}
+@media (max-width:540px){.g4,.g3{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+</style>
