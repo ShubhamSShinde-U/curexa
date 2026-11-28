@@ -1,0 +1,237 @@
+---
+const features = [
+  { id: 'waterproof', title: 'Waterproof',            text: 'Shower and swim without a plastic bag.' },
+  { id: 'breathable', title: 'Breathable',            text: 'An open lattice keeps skin dry and itch-free.', accent: true },
+  { id: 'strong',     title: 'Strong where it counts',text: 'Rigid along the fracture line, flexible at joints and swelling zones.', wide: true },
+  { id: 'remould',    title: 'Re-mouldable',          text: 'Warm and reshape as swelling drops.' },
+  { id: 'clinic',     title: 'Clinic ready',          text: 'Latex-free, cuts with shears, X-ray friendly.' },
+];
+---
+
+<section class="hf-section" id="benefits">
+  <div class="hf-inner">
+
+    <!-- Heading sits above the bento grid, matching the reference -->
+    <span class="kicker reveal">Why polymer wins</span>
+    <h2 class="reveal" style="--reveal-delay:1">Healing shouldn't feel heavy.</h2>
+    <p class="hf-sub reveal" style="--reveal-delay:2">
+      Plaster casts are heavy, itchy and fixed. CUREXA polymer is made for the weeks of recovery.
+    </p>
+
+    <!--
+      Bento grid — 4 cols, matches reference layout:
+      Row 1: [60% big (cols 1-2, rows 1-2)] [Waterproof] [Breathable]
+      Row 2: [60% big continues            ] [Strong wide (cols 3-4)]
+      Row 3: [Remould]  [Clinic]
+    -->
+    <div class="bento reveal" style="--reveal-delay:3">
+
+      <article class="b-cell b-cell--big">
+        <b aria-hidden="true">60%</b>
+        <h3>Lighter than plaster</h3>
+        <p>A support you can forget you are wearing.</p>
+      </article>
+
+      {features.map((f) => (
+        <article class:list={[
+          'b-cell',
+          { 'b-cell--hot':  f.accent },
+          { 'b-cell--wide': f.wide   },
+        ]}>
+          <h3>{f.title}</h3>
+          <p>{f.text}</p>
+        </article>
+      ))}
+
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ── Section ───────────────────────────────────────────────────── */
+  .hf-section {
+    padding: 104px 0;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hf-inner {
+    max-width: 1160px;
+    margin-inline: auto;
+    padding: 0 24px;
+  }
+
+  /* reuse global kicker look */
+  .hf-inner :global(.kicker),
+  .hf-inner .kicker {
+    display: inline-block;
+    font: 700 12px var(--head);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--aqua);
+    margin-bottom: 14px;
+  }
+
+  .hf-inner h2 {
+    font-family: var(--head);
+    font-weight: 800;
+    font-size: clamp(30px, 4.4vw, 52px);
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    max-width: 14em;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .hf-sub {
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 36em;
+    margin: 18px 0 0;
+    line-height: 1.6;
+  }
+
+  /* ── Bento grid ────────────────────────────────────────────────── */
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: minmax(210px, auto);
+    gap: 16px;
+    margin-top: 56px;
+  }
+
+  /* ── Base cell ─────────────────────────────────────────────────── */
+  .b-cell {
+    background: var(--surface, #fff);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    transition:
+      transform 0.3s,
+      border-color 0.3s,
+      box-shadow 0.3s;
+  }
+
+  .b-cell:hover {
+    transform: translateY(-4px);
+    border-color: var(--glow);
+    box-shadow: 0 18px 40px -22px var(--glow);
+  }
+
+  .b-cell h3 {
+    font-family: var(--head);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    margin: 0 0 8px;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .b-cell p {
+    color: var(--muted);
+    font-size: 15.5px;
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  /* ── Big 60% card — top-left, 2 cols × 2 rows ─────────────────── */
+  .b-cell--big {
+    grid-column: 1 / span 2;
+    grid-row: 1 / span 2;
+    background: var(--night, #082b25);
+    color: #fff;
+    border: none;
+    background-image: radial-gradient(
+      circle at 80% 15%,
+      rgba(16, 185, 129, 0.45),
+      transparent 55%
+    );
+    justify-content: flex-end;
+  }
+
+  .b-cell--big:hover {
+    border-color: transparent;
+    box-shadow: 0 24px 48px -18px rgba(16, 185, 129, 0.4);
+  }
+
+  .b-cell--big b {
+    display: block;
+    font: 800 clamp(90px, 13vw, 160px) / 0.85 var(--head);
+    letter-spacing: -0.06em;
+    color: var(--glow);
+    margin-bottom: auto;
+  }
+
+  .b-cell--big h3 {
+    color: #fff;
+    font-size: 26px;
+    margin-bottom: 10px;
+  }
+
+  .b-cell--big p {
+    color: #9ecec4;
+    font-size: 16px;
+  }
+
+  /* ── Accent (Breathable) ───────────────────────────────────────── */
+  .b-cell--hot {
+    background: linear-gradient(135deg, var(--glow), var(--aqua));
+    border-color: var(--glow);
+  }
+
+  .b-cell--hot h3 { color: var(--night, #082b25); }
+  .b-cell--hot p  { color: rgba(6, 42, 46, 0.78); }
+  .b-cell--hot:hover {
+    border-color: var(--glow);
+    box-shadow: 0 18px 40px -16px var(--glow);
+  }
+
+  /* ── Wide cell (Strong) — spans 2 cols ────────────────────────── */
+  .b-cell--wide {
+    grid-column: span 2;
+  }
+
+  /* ── Responsive ────────────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .hf-section { padding: 60px 0; }
+    .bento {
+      grid-template-columns: 1fr 1fr;
+      grid-auto-rows: minmax(140px, auto);
+      gap: 12px;
+      margin-top: 36px;
+    }
+    .b-cell--big  { grid-column: 1 / -1; grid-row: auto; }
+    .b-cell--wide { grid-column: 1 / -1; }
+    .b-cell--big b {
+      font-size: clamp(60px, 18vw, 100px);
+    }
+    .hf-inner h2  { font-size: clamp(26px, 6vw, 40px); }
+    .hf-sub       { font-size: 15px; margin-top: 12px; }
+  }
+
+  @media (max-width: 540px) {
+    .hf-section { padding: 44px 0; }
+    .bento {
+      grid-template-columns: 1fr 1fr;
+      grid-auto-rows: minmax(110px, auto);
+      gap: 10px;
+      margin-top: 28px;
+    }
+    .b-cell { padding: 18px; border-radius: 18px; }
+    .b-cell h3 { font-size: 16px; margin-bottom: 5px; }
+    .b-cell p  { font-size: 13.5px; }
+    .b-cell--big {
+      grid-column: 1 / -1;
+      padding: 20px;
+    }
+    .b-cell--big b  { font-size: clamp(50px, 20vw, 80px); }
+    .b-cell--big h3 { font-size: 20px; }
+    .b-cell--hot  { grid-column: auto; }
+    .b-cell--wide { grid-column: 1 / -1; }
+    .hf-sub { font-size: 14px; }
+  }
+</style>

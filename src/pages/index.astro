@@ -1,6 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
 import Hero from "../components/Hero.astro";
+import Ticker from "../components/Ticker.astro";
+import HeadingFeatures from "../components/HeadingFeatures.astro";
 import Certifications from "../components/Certifications.astro";
 import Products from "../components/Products.astro";
 import CustomBand from "../components/CustomBand.astro";
@@ -12,6 +14,8 @@ import Contact from "../components/Contact.astro";
 <Base title="CUREXA | Advanced Polymer Fracture Support">
   <main id="top">
     <Hero />
+    <Ticker />
+    <HeadingFeatures />
     <Certifications />
     <Products />
     <CustomBand />
@@ -20,33 +24,15 @@ import Contact from "../components/Contact.astro";
     <Contact />
   </main>
 </Base>
+
 <script>
-  const hero = document.getElementById("hero"),
-    art = document.getElementById("art");
-  if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
-    hero.addEventListener("pointermove", (e) => {
-      const r = hero.getBoundingClientRect(),
-        x = (e.clientX - r.left) / r.width,
-        y = (e.clientY - r.top) / r.height;
-      hero.style.setProperty("--mx", x * 100 + "%");
-      hero.style.setProperty("--my", y * 100 + "%");
-      art.style.transform =
-        "perspective(900px) rotateY(" +
-        (x - 0.5) * 14 +
-        "deg) rotateX(" +
-        (0.5 - y) * 10 +
-        "deg)";
-    });
-    hero.addEventListener("pointerleave", () => (art.style.transform = ""));
-  }
-  document.getElementById("f").addEventListener("submit", (ev) => {
-    ev.preventDefault();
-    const f = ev.target;
-    if (!f.n.value.trim() || !f.e.value || !f.e.validity.valid) {
-      (f.n.value.trim() ? f.e : f.n).focus();
-      return;
-    }
-    document.getElementById("ok").style.display = "block";
-    f.reset();
-  });
+  import { initHero } from "../scripts/hero";
+  import { initContact } from "../scripts/contact";
+  import { initStats } from "../scripts/stats";
+  import { initScrollReveal } from "../scripts/scroll";
+
+  initHero();
+  initContact();
+  initStats();
+  initScrollReveal();
 </script>

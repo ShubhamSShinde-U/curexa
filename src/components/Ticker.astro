@@ -1,0 +1,57 @@
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    <span>Waterproof</span>
+    <span>Breathable</span>
+    <span>60% lighter</span>
+    <span>Re-mouldable</span>
+    <span>Latex-free</span>
+    <span>Clinic ready</span>
+    <span>X-ray friendly</span>
+    <!-- duplicate for seamless loop -->
+    <span>Waterproof</span>
+    <span>Breathable</span>
+    <span>60% lighter</span>
+    <span>Re-mouldable</span>
+    <span>Latex-free</span>
+    <span>Clinic ready</span>
+    <span>X-ray friendly</span>
+  </div>
+</div>
+
+<style>
+  .ticker {
+    background: var(--glow);
+    color: var(--night, #082b25);
+    overflow: hidden;
+    white-space: nowrap;
+    font: 700 20px var(--head);
+    letter-spacing: -0.02em;
+    border-block: 1px solid color-mix(in srgb, var(--glow) 70%, #000);
+  }
+
+  .ticker__track {
+    display: inline-block;
+    padding: 15px 0;
+    animation: ticker-slide 32s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ticker__track { animation: none; }
+  }
+
+  .ticker span {
+    margin: 0 28px;
+  }
+
+  .ticker span::after {
+    content: "✦";
+    margin-left: 56px;
+    font-size: 14px;
+    opacity: 0.6;
+  }
+
+  @keyframes ticker-slide {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+</style>
