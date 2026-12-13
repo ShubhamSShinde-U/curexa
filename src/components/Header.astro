@@ -10,7 +10,9 @@ const { current = "" } = Astro.props;
         <li>
           <a href="/about" class={current === "about" ? "on" : ""}>About Us</a>
         </li>
-        <li><a href="/#products">Products</a></li>
+        <li>
+          <a href="/products" class={current === "products" ? "on" : ""}>Products</a>
+        </li>
         <li><a href="/#custom">Custom</a></li>
         <li><a href="/#why">Why CUREXA</a></li>
         <li>

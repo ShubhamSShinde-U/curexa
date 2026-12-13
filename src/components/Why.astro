@@ -1,84 +1,222 @@
-<section id="why" style="background:var(--surface);border-block:1px solid var(--line)">
-  <div class="wrap">
-    <span class="kicker reveal">Our advantages</span>
-    <h2 class="reveal" style="--reveal-delay:1">Why choose CUREXA?</h2>
-    <p class="sub reveal" style="--reveal-delay:2">The right support, built around the patient and the clinician.</p>
+---
+// Paths are Lucide-style 24px stroke icons.
+const reasons = [
+  {
+    title: '60% lighter',
+    text: 'Far lighter than plaster of Paris, so patients move comfortably.',
+    icon: ['M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z', 'M16 8 2 22', 'M17.5 15H9'],
+  },
+  {
+    title: 'Waterproof and breathable',
+    text: 'Closed-cell polymer sheds water while the lattice lets skin breathe.',
+    icon: ['M12 2C12 2 5 10 5 15a7 7 0 0 0 14 0C19 10 12 2 12 2z', 'M9 16a3 3 0 0 0 3 2'],
+  },
+  {
+    title: 'Mould in minutes',
+    text: 'Soften in warm water, shape, and set in under ten minutes.',
+    icon: ['M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', 'M12 7v5l3 3'],
+  },
+  {
+    title: 'Skin friendly',
+    text: 'Latex-free, hypoallergenic polymer with a soft inner surface.',
+    icon: [
+      'M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z',
+      'M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12',
+    ],
+  },
+  {
+    title: 'Clinic ready',
+    text: 'Cuts with standard shears and works with common X-ray equipment.',
+    icon: [
+      'M9 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
+      'M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
+      'M20 4 8.12 15.88', 'M14.47 14.48 20 20', 'M8.12 8.12 12 12',
+    ],
+  },
+];
+---
 
-    <div class="cards">
+<section id="why">
+  <div class="wrap wy-grid">
 
-      <div class="card reveal" style="--reveal-delay:0">
-        <div class="ico">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <!-- feather / weight icon -->
-            <path d="M12 2l2.4 4.8H20l-4 3.9 1.6 5.3L12 13l-5.6 3 1.6-5.3L4 6.8h5.6z"/>
+    <div class="wy-intro">
+      <span class="kicker reveal">Our advantages</span>
+      <h2 class="reveal" style="--reveal-delay:1">Why choose CUREXA?</h2>
+      <p class="sub reveal" style="--reveal-delay:2">
+        The right support, built around the patient and the clinician.
+      </p>
+
+      <div class="wy-help reveal" style="--reveal-delay:3">
+        <span class="wy-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 11a9 9 0 1 1 18 0" />
+            <path d="M3 11v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z" />
+            <path d="M21 11v3a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2z" />
+            <path d="M19 16v1a4 4 0 0 1-4 4h-2" />
           </svg>
+        </span>
+        <div>
+          <h3>Expert support</h3>
+          <p>Guidance from product selection through to fitting and supply.</p>
+          <a class="btn sm" href="#contact">Talk to our team</a>
         </div>
-        <h3>60% lighter</h3>
-        <p>Far lighter than plaster of Paris, so patients move comfortably.</p>
       </div>
-
-      <div class="card reveal" style="--reveal-delay:1">
-        <div class="ico">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <!-- water drop -->
-            <path d="M12 2C12 2 5 10 5 15a7 7 0 0 0 14 0C19 10 12 2 12 2z"/>
-            <path d="M9 16a3 3 0 0 0 3 2" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <h3>Waterproof and breathable</h3>
-        <p>Closed-cell polymer sheds water while the lattice lets skin breathe.</p>
-      </div>
-
-      <div class="card reveal" style="--reveal-delay:2">
-        <div class="ico">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <!-- clock -->
-            <circle cx="12" cy="12" r="9"/>
-            <path d="M12 7v5l3 3"/>
-          </svg>
-        </div>
-        <h3>Mould in minutes</h3>
-        <p>Soften in warm water, shape, and set in under ten minutes.</p>
-      </div>
-
-      <div class="card reveal" style="--reveal-delay:0">
-        <div class="ico">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <!-- leaf -->
-            <path d="M17 8C8 10 5.9 16.17 3.82 19.1c-.95 1.33.56 2.78 1.78 1.75C9 17.5 12 14 20 10c-1.5 3-4 6-9 8 5-1 9-5 9-10a8 8 0 0 0-3-2z"/>
-          </svg>
-        </div>
-        <h3>Skin friendly</h3>
-        <p>Latex-free, hypoallergenic polymer with a soft inner surface.</p>
-      </div>
-
-      <div class="card reveal" style="--reveal-delay:1">
-        <div class="ico">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <!-- scissors -->
-            <circle cx="6" cy="6" r="3"/>
-            <circle cx="6" cy="18" r="3"/>
-            <path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/>
-          </svg>
-        </div>
-        <h3>Clinic ready</h3>
-        <p>Cuts with standard shears and works with common X-ray equipment.</p>
-      </div>
-
-      <div class="card reveal" style="--reveal-delay:2">
-        <div class="ico">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <!-- headset / support -->
-            <path d="M3 11a9 9 0 1 1 18 0"/>
-            <path d="M3 11v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/>
-            <path d="M21 11v3a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2z"/>
-            <path d="M19 16v1a4 4 0 0 1-4 4h-2"/>
-          </svg>
-        </div>
-        <h3>Expert support</h3>
-        <p>Guidance from product selection through to fitting and supply.</p>
-      </div>
-
     </div>
+
+    <ul class="wy-list reveal" style="--reveal-delay:1">
+      {reasons.map((r) => (
+        <li class="wy-row">
+          <span class="wy-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              {r.icon.map((d) => <path d={d} />)}
+            </svg>
+          </span>
+          <div>
+            <h3>{r.title}</h3>
+            <p>{r.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+
   </div>
 </section>
+
+<style>
+  #why {
+    background: #f3fbf7;
+    border-block: 1px solid var(--line);
+  }
+
+  .wy-grid {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  /* Heading stays in view while the list scrolls past */
+  .wy-intro {
+    position: sticky;
+    top: 112px;
+  }
+
+  /* ── Expert support callout ───────────────────────────────────── */
+  .wy-help {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    margin-top: 36px;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+  }
+
+  .wy-help h3 {
+    font-size: 19px;
+  }
+
+  .wy-help p {
+    color: var(--muted);
+    font-size: 15px;
+    margin-top: 6px;
+  }
+
+  .wy-help .btn {
+    margin-top: 16px;
+  }
+
+  /* ── Advantage list ───────────────────────────────────────────── */
+  .wy-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    overflow: hidden;
+  }
+
+  .wy-row {
+    display: flex;
+    gap: 22px;
+    align-items: flex-start;
+    padding: 28px 32px;
+    border-top: 1px solid var(--line);
+    transition: background 0.25s;
+  }
+
+  .wy-row:first-child {
+    border-top: 0;
+  }
+
+  .wy-row:hover {
+    background: #f7fcf9;
+  }
+
+  .wy-row h3 {
+    font-size: 20px;
+    letter-spacing: -0.02em;
+  }
+
+  .wy-row p {
+    color: var(--muted);
+    font-size: 15.5px;
+    margin-top: 6px;
+    max-width: 34em;
+  }
+
+  /* ── Icon tile (fills on row hover) ───────────────────────────── */
+  .wy-ico {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #e9f8f0, #cdeedd);
+    transition: background 0.25s;
+  }
+
+  .wy-ico svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: var(--aqua);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.25s;
+  }
+
+  .wy-row:hover .wy-ico {
+    background: var(--glow);
+  }
+
+  .wy-row:hover .wy-ico svg {
+    stroke: #fff;
+  }
+
+  /* ── Responsive ───────────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .wy-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .wy-intro {
+      position: static;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .wy-row {
+      padding: 22px 20px;
+      gap: 16px;
+    }
+    .wy-help {
+      flex-direction: column;
+      padding: 20px;
+    }
+  }
+</style>

@@ -1,10 +1,12 @@
 ---
+// Content follows the CUREXA brochure: thermoplastic, perforated, customizable,
+// lightweight, patient-friendly, S–XL, 3.2 mm (2.4 mm for finger and nasal splints).
 const features = [
-  { id: 'waterproof', title: 'Waterproof',            text: 'Shower and swim without a plastic bag.' },
-  { id: 'breathable', title: 'Breathable',            text: 'An open lattice keeps skin dry and itch-free.', accent: true },
-  { id: 'strong',     title: 'Strong where it counts',text: 'Rigid along the fracture line, flexible at joints and swelling zones.', wide: true },
-  { id: 'remould',    title: 'Re-mouldable',          text: 'Warm and reshape as swelling drops.' },
-  { id: 'clinic',     title: 'Clinic ready',          text: 'Latex-free, cuts with shears, X-ray friendly.' },
+  { id: 'lightweight', title: 'Lightweight',      text: 'A support you can forget you are wearing.' },
+  { id: 'breathable',  title: 'Breathable',       text: 'Perforated throughout, so air reaches the skin.', accent: true },
+  { id: 'custom',      title: 'Customizable',     text: 'Moulded to each patient, in sizes S to XL across the range.', wide: true },
+  { id: 'remould',     title: 'Re-mouldable',     text: 'Warm and reshape as swelling drops.' },
+  { id: 'patient',     title: 'Patient-friendly', text: 'Straps or a zip closure make it easy to put on and take off.' },
 ];
 ---
 
@@ -12,24 +14,24 @@ const features = [
   <div class="hf-inner">
 
     <!-- Heading sits above the bento grid, matching the reference -->
-    <span class="kicker reveal">Why polymer wins</span>
+    <span class="kicker reveal">Why thermoplastic wins</span>
     <h2 class="reveal" style="--reveal-delay:1">Healing shouldn't feel heavy.</h2>
     <p class="hf-sub reveal" style="--reveal-delay:2">
-      Plaster casts are heavy, itchy and fixed. CUREXA polymer is made for the weeks of recovery.
+      Plaster casts are heavy, itchy and fixed. CUREXA thermoplastic is made for the weeks of recovery.
     </p>
 
     <!--
-      Bento grid — 4 cols, matches reference layout:
-      Row 1: [60% big (cols 1-2, rows 1-2)] [Waterproof] [Breathable]
-      Row 2: [60% big continues            ] [Strong wide (cols 3-4)]
-      Row 3: [Remould]  [Clinic]
+      Bento grid — 4 cols:
+      Row 1: [3.2 mm big (cols 1-2, rows 1-2)] [Lightweight] [Breathable]
+      Row 2: [3.2 mm big continues           ] [Customizable wide (cols 3-4)]
+      Row 3: [Re-mouldable]  [Patient-friendly]
     -->
     <div class="bento reveal" style="--reveal-delay:3">
 
       <article class="b-cell b-cell--big">
-        <b aria-hidden="true">60%</b>
-        <h3>Lighter than plaster</h3>
-        <p>A support you can forget you are wearing.</p>
+        <b aria-hidden="true">3.2 mm</b>
+        <h3>Slim, rigid thermoplastic</h3>
+        <p>16 of our 18 models are 3.2 mm. The finger and nasal splints are a finer 2.4 mm.</p>
       </article>
 
       {features.map((f) => (
@@ -50,7 +52,7 @@ const features = [
 <style>
   /* ── Section ───────────────────────────────────────────────────── */
   .hf-section {
-    padding: 104px 0;
+    padding: 80px 0;
     background: #fff;
     border-bottom: 1px solid var(--line);
   }
@@ -95,17 +97,17 @@ const features = [
   .bento {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    grid-auto-rows: minmax(210px, auto);
-    gap: 16px;
-    margin-top: 56px;
+    grid-auto-rows: minmax(150px, auto);
+    gap: 14px;
+    margin-top: 40px;
   }
 
   /* ── Base cell ─────────────────────────────────────────────────── */
   .b-cell {
     background: var(--surface, #fff);
     border: 1px solid var(--line);
-    border-radius: 24px;
-    padding: 28px;
+    border-radius: 20px;
+    padding: 22px 24px;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -124,21 +126,21 @@ const features = [
   .b-cell h3 {
     font-family: var(--head);
     font-weight: 700;
-    font-size: 22px;
+    font-size: 20px;
     letter-spacing: -0.02em;
-    margin: 0 0 8px;
+    margin: 0 0 6px;
     color: var(--ink);
     line-height: 1.2;
   }
 
   .b-cell p {
     color: var(--muted);
-    font-size: 15.5px;
-    line-height: 1.55;
+    font-size: 15px;
+    line-height: 1.5;
     margin: 0;
   }
 
-  /* ── Big 60% card — top-left, 2 cols × 2 rows ─────────────────── */
+  /* ── Big stat card — top-left, 2 cols × 2 rows ─────────────────── */
   .b-cell--big {
     grid-column: 1 / span 2;
     grid-row: 1 / span 2;
@@ -160,7 +162,7 @@ const features = [
 
   .b-cell--big b {
     display: block;
-    font: 800 clamp(90px, 13vw, 160px) / 0.85 var(--head);
+    font: 800 clamp(64px, 8vw, 104px) / 0.85 var(--head);
     letter-spacing: -0.06em;
     color: var(--glow);
     margin-bottom: auto;
@@ -168,8 +170,8 @@ const features = [
 
   .b-cell--big h3 {
     color: #fff;
-    font-size: 26px;
-    margin-bottom: 10px;
+    font-size: 22px;
+    margin-bottom: 8px;
   }
 
   .b-cell--big p {
@@ -190,7 +192,7 @@ const features = [
     box-shadow: 0 18px 40px -16px var(--glow);
   }
 
-  /* ── Wide cell (Strong) — spans 2 cols ────────────────────────── */
+  /* ── Wide cell (Customizable) — spans 2 cols ────────────────────────── */
   .b-cell--wide {
     grid-column: span 2;
   }

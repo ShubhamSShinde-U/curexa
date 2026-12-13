@@ -1,0 +1,27 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Products from "../components/Products.astro";
+import { totalProducts } from "../data/products";
+---
+
+<Base
+  title="Products | CUREXA"
+  current="products"
+  description="Browse CUREXA's full range of thermoplastic splints, casts and body splints, with thickness, sizes and product codes."
+>
+  <main id="top">
+    <PageHero
+      crumb="Products"
+      title="Thermoplastic splints, casts and"
+      accent="body splints."
+      lead={`The full CUREXA range: ${totalProducts} models in S to XL, with thickness and product codes for every one.`}
+    />
+    <Products showHead={false} />
+  </main>
+</Base>
+
+<script>
+  import { initScrollReveal } from "../scripts/scroll";
+  initScrollReveal();
+</script>

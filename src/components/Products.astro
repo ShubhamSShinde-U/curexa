@@ -1,69 +1,414 @@
+---
+import { categories, sizeLabels, totalProducts } from "../data/products";
+
+interface Props {
+  /** Home page mode: show only featured products + an "explore" tile */
+  preview?: boolean;
+  /** Show the section heading (off on the /products page, which has its own hero) */
+  showHead?: boolean;
+}
+const { preview = false, showHead = true } = Astro.props;
+
+const productHref = (cat: (typeof categories)[number], name: string, variant?: string) => {
+  const label = variant ? `${name} (${variant})` : name;
+  return `/contact?tab=product&cat=${encodeURIComponent(cat.formValue)}&product=${encodeURIComponent(label)}`;
+};
+
+const shown = (c: (typeof categories)[number]) =>
+  preview ? c.products.filter((p) => p.featured) : c.products;
+---
+
 <section id="products">
   <div class="wrap">
-
-    <div class="head">
-      <div>
-        <span class="kicker reveal">Product range</span>
-        <h2 class="reveal" style="--reveal-delay:1">Our polymer support portfolio</h2>
-        <p class="sub reveal" style="--reveal-delay:2">Clinical-grade polymer supports for every limb, age and injury.</p>
+    {showHead && (
+      <div class="head">
+        <div>
+          <span class="kicker reveal">Product range</span>
+          <h2 class="reveal" style="--reveal-delay:1">
+            Our thermoplastic splinting range
+          </h2>
+          <p class="sub reveal" style="--reveal-delay:2">
+            {totalProducts} models across splints, casts and body splints, in
+            sizes S to XL.
+          </p>
+        </div>
+        <a class="btn ghost reveal" style="--reveal-delay:3" href="/products">
+          View all products
+        </a>
       </div>
-      <a class="btn reveal" style="--reveal-delay:3" href="#contact">View all</a>
-    </div>
+    )}
 
-    <div class="catgrid">
+    <!-- Jump links (full catalogue only) -->
+    {!preview && (
+      <div class="pf-jump reveal" role="group" aria-label="Product categories">
+        {categories.map((c) => (
+          <a href={`#${c.id}`}>
+            {c.title}
+            <span>{c.products.length}</span>
+          </a>
+        ))}
+      </div>
+    )}
 
-      <div class="cat full reveal">
-        <span class="num">01</span>
-        <h3>Splints</h3>
-        <p>Quick-fit polymer splints for hand, wrist, arm, leg and nose injuries.</p>
-        <div class="chips">
-          <a class="chip" href="#contact">Thumb Spica Splint</a>
-          <a class="chip" href="#contact">Ulnar Gutter Splint</a>
-          <a class="chip" href="#contact">Resting Hand Splint</a>
-          <a class="chip" href="#contact">Finger Splint</a>
-          <a class="chip" href="#contact">Wrist Splint</a>
-          <a class="chip" href="#contact">Radial Gutter Splint</a>
-          <a class="chip" href="#contact">Cock-Up Wrist Splint</a>
-          <a class="chip" href="#contact">Mallet Finger Splint</a>
-          <a class="chip" href="#contact">Forearm Splint</a>
-          <a class="chip" href="#contact">Elbow Splint</a>
-          <a class="chip" href="#contact">Ankle &amp; Foot Splint</a>
-          <a class="chip" href="#contact">Knee Splint</a>
-          <a class="chip" href="#contact">Nasal Splint</a>
+    {categories.map((c) => (
+      <div class="pf-cat" id={c.id}>
+        <div class="pf-cat__head reveal">
+          <h3>{c.title}</h3>
+          <p>{c.text}</p>
+        </div>
+
+        <div class="pf-grid">
+          {shown(c).map((p, i) => (
+            <article class="pf-item reveal" style={`--reveal-delay:${i % 3}`}>
+              <div class="pf-item__img">
+                <img
+                  src={`/products/${p.slug}.webp`}
+                  alt={p.alt}
+                  width={p.w}
+                  height={p.h}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="pf-item__body">
+                <h4>
+                  {p.name}
+                  {p.variant && <small>{p.variant}</small>}
+                </h4>
+                <dl class="pf-spec">
+                  <div>
+                    <dt>Thickness</dt>
+                    <dd>{p.thickness}</dd>
+                  </div>
+                  <div>
+                    <dt>Sizes</dt>
+                    <dd>{sizeLabels(p).join(" · ")}</dd>
+                  </div>
+                </dl>
+                {!preview && (
+                  <p class="pf-codes">
+                    <span>Codes</span>
+                    {p.codes.join(" · ")}
+                  </p>
+                )}
+                <a class="pf-enq" href={productHref(c, p.name, p.variant)}>
+                  Enquire about this product
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+          ))}
+
+          {preview && (
+            <a
+              class="pf-more reveal"
+              style="--reveal-delay:2"
+              href={`/products#${c.id}`}
+            >
+              <span class="pf-more__count">{c.products.length}</span>
+              <span class="pf-more__label">
+                models in {c.title}
+              </span>
+              <span class="pf-more__cta">
+                Explore all
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
+            </a>
+          )}
         </div>
       </div>
+    ))}
 
-      <div class="cat reveal" style="--reveal-delay:1">
-        <span class="num">02</span>
-        <h3>Cast</h3>
-        <p>Lightweight, waterproof and breathable casts.</p>
-        <div class="chips">
-          <a class="chip" href="#contact">Custom-Moulded Hand Cast</a>
-        </div>
+    {preview && (
+      <div class="pf-all reveal">
+        <a class="btn" href="/products">View the full range ({totalProducts} products)</a>
       </div>
-
-      <div class="cat reveal" style="--reveal-delay:2">
-        <span class="num">03</span>
-        <h3>Orthopedic Sheets</h3>
-        <p>For orthotists: heat, shape and reshape to the patient.</p>
-        <div class="chips">
-          <a class="chip" href="#contact">Custom-Mouldable Orthopedic Sheet</a>
-        </div>
-      </div>
-
-      <div class="cat reveal" style="--reveal-delay:3">
-        <span class="num">04</span>
-        <h3>Radiotherapy Immobilization Masks</h3>
-        <p>Precise, repeatable positioning for radiotherapy.</p>
-        <div class="chips">
-          <a class="chip" href="#contact">3-Point Head Mask</a>
-          <a class="chip" href="#contact">4-Point Head &amp; Neck Mask</a>
-          <a class="chip" href="#contact">5-Point Head &amp; Neck Immobilization Mask</a>
-          <a class="chip" href="#contact">Breast Immobilization Mask</a>
-          <a class="chip" href="#contact">Pelvis Immobilization Mask</a>
-        </div>
-      </div>
-
-    </div>
+    )}
   </div>
 </section>
+
+<style>
+  /* ── Category jump links ──────────────────────────────────────── */
+  .pf-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 40px;
+  }
+
+  .pf-jump a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    font: 600 14px var(--head);
+    color: var(--ink);
+    text-decoration: none;
+    transition:
+      border-color 0.2s,
+      color 0.2s,
+      background 0.2s;
+  }
+
+  .pf-jump a span {
+    display: grid;
+    place-items: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: #e9f8f0;
+    color: var(--aqua);
+    font: 700 12px var(--head);
+  }
+
+  .pf-jump a:hover {
+    border-color: var(--glow);
+    color: var(--aqua);
+  }
+
+  /* ── Category block ───────────────────────────────────────────── */
+  .pf-cat {
+    margin-top: 64px;
+  }
+
+  .pf-cat__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 32px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .pf-cat__head h3 {
+    font-size: clamp(24px, 3vw, 32px);
+  }
+
+  .pf-cat__head p {
+    flex: 1 1 22em;
+    color: var(--muted);
+    font-size: 16px;
+  }
+
+  /* ── Product grid ─────────────────────────────────────────────── */
+  .pf-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 28px;
+  }
+
+  .pf-item {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    transition:
+      border-color 0.3s,
+      box-shadow 0.3s;
+  }
+
+  .pf-item:hover {
+    border-color: var(--glow);
+    box-shadow: 0 18px 40px -28px var(--glow);
+  }
+
+  .pf-item__img {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* Absolute fill keeps every image box exactly 4:3, whatever the photo's shape */
+  .pf-item__img img {
+    position: absolute;
+    inset: 12px;
+    width: calc(100% - 24px);
+    height: calc(100% - 24px);
+    object-fit: contain;
+  }
+
+  .pf-item__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 22px 24px 24px;
+  }
+
+  .pf-item h4 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    font: 800 20px/1.2 var(--head);
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+
+  .pf-item h4 small {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #e9f8f0;
+    color: var(--aqua);
+    font: 700 11.5px var(--head);
+    letter-spacing: 0.02em;
+  }
+
+  .pf-spec {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 18px 28px;
+    margin: 16px 0 0;
+  }
+
+  .pf-spec dt,
+  .pf-codes span {
+    font: 700 11px var(--head);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .pf-spec dd {
+    margin: 2px 0 0;
+    font: 600 15px var(--body);
+    color: var(--ink);
+  }
+
+  .pf-codes {
+    margin-top: 14px;
+    font: 500 12.5px/1.6 var(--body);
+    color: var(--muted);
+    word-spacing: 1px;
+  }
+
+  .pf-codes span {
+    display: block;
+    margin-bottom: 1px;
+  }
+
+  .pf-enq {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    /* pushes the link to the card bottom so all cards in a row line up */
+    margin-top: auto;
+    padding-top: 20px;
+    font: 700 14px var(--head);
+    color: var(--aqua);
+    text-decoration: none;
+  }
+
+  .pf-enq svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s;
+  }
+
+  .pf-enq:hover svg {
+    transform: translateX(4px);
+  }
+
+
+  /* ── Home preview: "explore" tile + footer CTA ────────────────── */
+  .pf-more {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 6px;
+    min-height: 280px;
+    padding: 28px;
+    border-radius: 24px;
+    color: #fff;
+    text-decoration: none;
+    background: linear-gradient(145deg, var(--night2), var(--night));
+    transition:
+      transform 0.3s,
+      box-shadow 0.3s;
+  }
+
+  .pf-more:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -24px var(--glow);
+  }
+
+  .pf-more__count {
+    font: 800 clamp(56px, 7vw, 84px) / 1 var(--head);
+    letter-spacing: -0.04em;
+    color: var(--glow);
+  }
+
+  .pf-more__label {
+    font: 600 17px/1.35 var(--head);
+    max-width: 14em;
+  }
+
+  .pf-more__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    font: 700 14px var(--head);
+    color: var(--amber);
+  }
+
+  .pf-more__cta svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s;
+  }
+
+  .pf-more:hover .pf-more__cta svg {
+    transform: translateX(4px);
+  }
+
+  .pf-all {
+    display: flex;
+    justify-content: center;
+    margin-top: 56px;
+  }
+
+  /* ── Responsive ───────────────────────────────────────────────── */
+  @media (max-width: 1000px) {
+    .pf-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .pf-more {
+      min-height: 200px;
+    }
+    .pf-cat {
+      margin-top: 48px;
+    }
+    .pf-grid {
+      grid-template-columns: 1fr;
+    }
+    .pf-jump a {
+      font-size: 13px;
+      padding: 9px 14px;
+    }
+  }
+</style>
